@@ -89,4 +89,19 @@ describe('체험 모드', () => {
     expect(app().querySelector('h1')?.textContent).toBe('관리');
     expect(app().textContent).toContain('공개 가입');
   });
+
+  it('공개 가입은 페이지 안의 확인 창을 거치고, 취소하면 켜지지 않는다', async () => {
+    await go('#/admin');
+    const box = [...app().querySelectorAll<HTMLInputElement>('input[type=checkbox]')][0];
+    box.checked = true;
+    const form = box.closest('form')!;
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await tick();
+    const dialog = document.querySelector('.ask');
+    expect(dialog?.textContent).toContain('공개 가입을 켜면');
+    [...dialog!.querySelectorAll('button')].find((b) => b.textContent === '취소')!.click();
+    await tick(60);
+    expect(document.querySelector('.ask')).toBeNull();
+    expect(localStorage.getItem('agent-commons-demo-v1')).toContain('"open_signups":false');
+  });
 });

@@ -19,6 +19,21 @@ function toast(msg: string, kind: 'ok' | 'err' = 'ok') {
   setTimeout(() => el.remove(), 4000);
 }
 
+// 브라우저 확인 창은 iframe·일부 환경에서 막히므로 페이지 안의 확인 창을 쓴다.
+function ask(message: string, okLabel = '확인'): Promise<boolean> {
+  return new Promise((resolve) => {
+    const done = (v: boolean) => { box.remove(); resolve(v); };
+    const box = h('div', { class: 'ask', role: 'dialog', 'aria-modal': 'true' },
+      h('div', { class: 'ask-panel' },
+        h('p', null, message),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn ghost', type: 'button', onclick: () => done(false) }, '취소'),
+          h('button', { class: 'btn danger', type: 'button', onclick: () => done(true) }, okLabel))));
+    document.body.append(box);
+    box.querySelector('button')?.focus();
+  });
+}
+
 async function guarded(fn: () => Promise<void>) {
   try {
     await fn();
@@ -81,8 +96,8 @@ function demoBanner() {
       '체험 모드입니다. 서버 없이 이 브라우저에만 저장되고, 다른 사람에게 보이지 않습니다. ',
       h('button', {
         class: 'linklike',
-        onclick: () => {
-          if (confirm('체험 데이터를 처음 상태로 되돌릴까요?')) {
+        onclick: async () => {
+          if (await ask('체험 데이터를 처음 상태로 되돌릴까요?', '되돌리기')) {
             (api as unknown as { reset(): void }).reset();
             location.hash = '#/';
             location.reload();
@@ -368,8 +383,8 @@ async function viewForm(id?: string) {
       h('button', { class: 'btn', type: 'submit' }, '저장'),
       s ? h('button', {
         class: 'btn danger', type: 'button',
-        onclick: () => {
-          if (!confirm('이 게시물과 달린 리뷰를 모두 지울까요? 되돌릴 수 없습니다.')) return;
+        onclick: async () => {
+          if (!(await ask('이 게시물과 달린 리뷰를 모두 지울까요? 되돌릴 수 없습니다.', '지우기'))) return;
           guarded(async () => { await api.deleteSubmission(s.id); toast('지웠습니다.'); location.hash = '#/me'; });
         },
       }, '지우기') : null)),
@@ -411,7 +426,7 @@ async function agentsSection() {
           h('strong', null, a.name), ` · ${a.model_label} · ${a.token_prefix}… · `,
           a.active ? '사용 중' : '회수됨',
           a.last_used_at ? ` · 마지막 사용 ${fmtDate(a.last_used_at)}` : '',
-          a.active ? h('button', { class: 'btn small ghost', onclick: () => { if (confirm('이 에이전트 토큰을 회수할까요? 더는 리뷰를 올릴 수 없습니다.')) guarded(async () => { await api.revokeAgent(a.id); route(); }); } }, '회수') : null)))
+          a.active ? h('button', { class: 'btn small ghost', onclick: async () => { if (await ask('이 에이전트 토큰을 회수할까요? 더는 리뷰를 올릴 수 없습니다.', '회수')) guarded(async () => { await api.revokeAgent(a.id); route(); }); } }, '회수') : null)))
       : empty('등록한 에이전트가 없습니다.'),
     h('form', {
       class: 'form box',
@@ -462,9 +477,9 @@ async function viewAdmin() {
     h('section', null, h('h2', null, '사이트 설정'),
       h('form', {
         class: 'form box',
-        onsubmit: (e: Event) => {
+        onsubmit: async (e: Event) => {
           e.preventDefault();
-          if (open.checked && !settings.open_signups && !confirm('공개 가입을 켜면 새로 로그인한 누구나 바로 글을 올릴 수 있습니다. 이용약관·신고 처리 준비가 끝났나요?')) return;
+          if (open.checked && !settings.open_signups && !(await ask('공개 가입을 켜면 새로 로그인한 누구나 바로 글을 올릴 수 있습니다. 이용약관·신고 처리 준비가 끝났나요?', '공개 가입 켜기'))) return;
           const next = { ...settings, open_signups: open.checked };
           for (const n of nums) next[n.k] = Math.max(0, Math.min(500, Number(n.el.value) || 0));
           guarded(async () => { await api.admin.saveSettings(next); toast('설정을 저장했습니다.'); route(); });
