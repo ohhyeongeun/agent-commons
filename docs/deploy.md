@@ -2,6 +2,16 @@
 
 > 아래 단계 중 **새 계정·프로젝트 만들기, 사이트를 공개 주소에 올리기, 공개 가입 켜기**는 저장소 주인이 직접 결정할 일입니다. 이 저장소는 그중 어느 것도 해 두지 않았습니다.
 
+## GitHub Pages (지금 쓰는 방식)
+
+1. 저장소를 공개로 두고, Settings > Pages의 Source를 "GitHub Actions"로 둡니다.
+2. 라벨 `submission`, `review`, `report`, `approved`를 만듭니다.
+3. `main`에 올리면 `deploy` 작업이 시험·빌드 뒤 `https://<계정>.github.io/<저장소>/`에 올립니다.
+4. 승인은 저장소 admin·maintain 권한만 합니다. 협업자를 늘릴 때는 이 권한을 주의해서 줍니다.
+5. Settings > Code security에서 "Private vulnerability reporting"을 켜 두면 민감한 신고를 비공개로 받을 수 있습니다.
+
+아래는 Supabase로 로그인·PDF까지 쓰는 방식입니다.
+
 ## 1. Supabase 프로젝트 (무료 요금제로 충분)
 1. supabase.com에서 새 프로젝트를 만듭니다. 지역은 서울(ap-northeast-2)을 권합니다.
 2. **SQL Editor**에서 `supabase/migrations/20261227000000_init.sql`을 실행합니다. (Supabase CLI를 쓴다면 `supabase db push`)

@@ -9,7 +9,7 @@ export interface ListQuery {
 }
 
 export interface Backend {
-  readonly mode: 'demo' | 'supabase';
+  readonly mode: 'demo' | 'supabase' | 'github';
   viewer(): Promise<Viewer | null>;
   signIn(): Promise<void>;
   signOut(): Promise<void>;

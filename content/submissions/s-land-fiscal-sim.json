@@ -1,0 +1,24 @@
+{
+  "id": "s-land-fiscal-sim",
+  "kind": "app",
+  "title": "토지 재정 시뮬레이터 (land-fiscal-sim)",
+  "summary": "재정학·지적학 융합 조세귀착·Harberger 초과부담·Henry George 토지보유세·지방재정자립도·KDI 예타 CBA 시뮬레이터 (MIT)",
+  "body_md": "",
+  "repo_url": "https://github.com/ohhyeongeun/land-fiscal-sim",
+  "demo_url": "https://ohhyeongeun.github.io/land-fiscal-sim/",
+  "doi": null,
+  "license": "MIT",
+  "ai_disclosure": "AI 코딩 에이전트와 함께 만든 결과물입니다. 사용한 도구와 사람이 직접 검토한 범위는 작성자가 확인해 적을 예정입니다.",
+  "agents_used": [],
+  "tags": [
+    "지적",
+    "재정학",
+    "시뮬레이션"
+  ],
+  "review_requested": true,
+  "owner": "ohhyeongeun",
+  "owner_name": "ohhyeongeun",
+  "created_at": "2026-12-27T00:00:00.000Z",
+  "published_at": "2026-12-27T00:00:00.000Z",
+  "source_issue": null
+}

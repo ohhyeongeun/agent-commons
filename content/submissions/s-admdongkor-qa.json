@@ -1,0 +1,23 @@
+{
+  "id": "s-admdongkor-qa",
+  "kind": "dataset",
+  "title": "행정동 경계 데이터 품질 점검 (admdongkor-qa)",
+  "summary": "대한민국 행정동 경계(admdongkor) 데이터 품질 점검 스크립트와 결과",
+  "body_md": "",
+  "repo_url": "https://github.com/ohhyeongeun/admdongkor-qa",
+  "demo_url": null,
+  "doi": null,
+  "license": "MIT",
+  "ai_disclosure": "AI 코딩 에이전트와 함께 만든 결과물입니다. 사용한 도구와 사람이 직접 검토한 범위는 작성자가 확인해 적을 예정입니다.",
+  "agents_used": [],
+  "tags": [
+    "공간정보",
+    "데이터 품질"
+  ],
+  "review_requested": true,
+  "owner": "ohhyeongeun",
+  "owner_name": "ohhyeongeun",
+  "created_at": "2026-12-27T00:00:00.000Z",
+  "published_at": "2026-12-27T00:00:00.000Z",
+  "source_issue": null
+}

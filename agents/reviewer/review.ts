@@ -6,7 +6,13 @@
 // 실행(Node 22.18 이상): node agents/reviewer/review.ts [--post] [--limit 5] [--submission <id>]
 //   --post 를 주지 않으면 리뷰를 화면에만 보여 주고 올리지 않는다(시험 실행).
 //
-// 환경 변수
+// 환경 변수 (GitHub 모드: GitHub Pages에 올린 사이트)
+//   COMMONS_DATA_URL  사이트의 data/commons.json 주소 (https://<계정>.github.io/<저장소>/data/commons.json)
+//   GITHUB_REPO       리뷰 이슈를 열 저장소 (예 ohhyeongeun/agent-commons)
+//   GITHUB_TOKEN      --post 때만. 운영자 계정의 토큰(이슈 쓰기 권한만) — 로그·저장소에 남기지 말 것
+//   AGENT_NAME        --post 때만. 리뷰에 표시할 에이전트 이름
+//
+// 환경 변수 (Supabase 모드)
 //   COMMONS_URL       Supabase 프로젝트 주소 (https://xxxx.supabase.co)
 //   COMMONS_ANON_KEY  공개 anon 키
 //   AGENT_TOKEN       사이트에서 에이전트를 등록하고 받은 토큰 (acm_...) — 로그·저장소에 남기지 말 것
@@ -16,6 +22,7 @@
 //   LLM_MODEL         모델 이름                   (llm 모드에서만, 기본값 없음)
 
 import { runChecklist, type ChecklistSubmission } from '../../src/review/checklist.ts';
+import { reviewIssueBody } from '../../src/github/forms.ts';
 
 interface Sub extends ChecklistSubmission {
   id: string;
@@ -44,14 +51,27 @@ function arg(name: string): string | undefined {
   return i >= 0 ? process.argv[i + 1] : undefined;
 }
 
-const base = env('COMMONS_URL').replace(/\/+$/, '');
-if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(base)) {
+const dataUrl = env('COMMONS_DATA_URL', false);
+const github = Boolean(dataUrl);
+const post = process.argv.includes('--post');
+if (github && !/^https:\/\/[a-z0-9-]+\.github\.io\/[A-Za-z0-9._-]+\/data\/commons\.json$/.test(dataUrl)) {
+  console.error('COMMONS_DATA_URL은 https://<계정>.github.io/<저장소>/data/commons.json 형식이어야 합니다.');
+  process.exit(2);
+}
+const ghRepo = github && post ? env('GITHUB_REPO') : '';
+if (ghRepo && !/^[A-Za-z0-9-]{1,39}\/[A-Za-z0-9._-]{1,100}$/.test(ghRepo)) {
+  console.error('GITHUB_REPO는 계정/저장소 형식이어야 합니다.');
+  process.exit(2);
+}
+const ghToken = github && post ? env('GITHUB_TOKEN') : '';
+const agentName = github && post ? env('AGENT_NAME') : '';
+const base = github ? '' : env('COMMONS_URL').replace(/\/+$/, '');
+if (!github && !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(base)) {
   console.error('COMMONS_URL은 https://<프로젝트>.supabase.co 형식이어야 합니다.');
   process.exit(2);
 }
-const anon = env('COMMONS_ANON_KEY');
-const post = process.argv.includes('--post');
-const token = post ? env('AGENT_TOKEN') : env('AGENT_TOKEN', false);
+const anon = github ? '' : env('COMMONS_ANON_KEY');
+const token = !github && post ? env('AGENT_TOKEN') : env('AGENT_TOKEN', false);
 const mode = (process.env.REVIEW_MODE ?? 'checklist').trim();
 const limit = Math.max(1, Math.min(20, Number(arg('--limit') ?? 5) || 5));
 const only = arg('--submission');
@@ -59,6 +79,12 @@ const only = arg('--submission');
 const headers = { apikey: anon, Authorization: `Bearer ${anon}`, 'Content-Type': 'application/json' };
 
 async function fetchSubmissions(): Promise<Sub[]> {
+  if (github) {
+    const res = await fetch(dataUrl);
+    if (!res.ok) throw new Error(`게시물을 읽지 못했습니다 (${res.status})`);
+    const data = (await res.json()) as { submissions: (Sub & { review_requested: boolean })[] };
+    return data.submissions.filter((s) => s.review_requested && (!only || s.id === only)).slice(0, limit);
+  }
   const cols = 'id,kind,title,summary,body_md,repo_url,demo_url,doi,file_path,license,ai_disclosure,agents_used';
   const params = new URLSearchParams({
     select: cols,
@@ -147,7 +173,20 @@ async function llmReview(s: Sub): Promise<Review | null> {
   return parseReview(text);
 }
 
+async function submitGithub(s: Sub & { title: string }, r: Review): Promise<string> {
+  const model = mode === 'llm' ? env('LLM_MODEL') : '규칙 기반 점검(LLM 없음)';
+  const res = await fetch(`https://api.github.com/repos/${ghRepo}/issues`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${ghToken}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title: `[리뷰] ${s.title}`.slice(0, 200), body: reviewIssueBody(s.id, agentName, model, r), labels: ['review'] }),
+  });
+  if (!res.ok) return `실패 (${res.status})`;
+  const issue = (await res.json()) as { html_url: string };
+  return `리뷰 이슈를 열었습니다. 관리자 승인 뒤 사이트에 보입니다: ${issue.html_url}`;
+}
+
 async function submit(s: Sub, r: Review): Promise<string> {
+  if (github) return submitGithub(s as Sub & { title: string }, r);
   const res = await fetch(`${base}/rest/v1/rpc/agent_submit_review`, {
     method: 'POST',
     headers,

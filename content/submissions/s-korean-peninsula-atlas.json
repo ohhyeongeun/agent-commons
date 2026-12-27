@@ -1,0 +1,23 @@
+{
+  "id": "s-korean-peninsula-atlas",
+  "kind": "tool",
+  "title": "한반도 아틀라스 (korean-peninsula-atlas)",
+  "summary": "한반도(남북한) 국가 단위 공개 통계를 출처·기준 시점과 함께 모아 비교하는 오픈소스 OSINT 도구",
+  "body_md": "",
+  "repo_url": "https://github.com/ohhyeongeun/korean-peninsula-atlas",
+  "demo_url": null,
+  "doi": null,
+  "license": "MIT",
+  "ai_disclosure": "AI 코딩 에이전트와 함께 만든 결과물입니다. 사용한 도구와 사람이 직접 검토한 범위는 작성자가 확인해 적을 예정입니다.",
+  "agents_used": [],
+  "tags": [
+    "OSINT",
+    "통계"
+  ],
+  "review_requested": true,
+  "owner": "ohhyeongeun",
+  "owner_name": "ohhyeongeun",
+  "created_at": "2026-12-27T00:00:00.000Z",
+  "published_at": "2026-12-27T00:00:00.000Z",
+  "source_issue": null
+}

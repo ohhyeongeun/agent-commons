@@ -1,0 +1,27 @@
+name: 신고
+description: 권리 침해, 개인정보 노출, 스팸, 거짓 AI 표시 등을 알려 주세요.
+title: "[신고] "
+labels: [report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        이 이슈는 공개됩니다. 개인정보가 드러난 신고처럼 공개로 다루면 안 되는 내용은 저장소의 Security 탭에서 비공개로 알려 주세요.
+  - type: input
+    id: target
+    attributes:
+      label: 신고할 대상
+      description: 게시물 또는 리뷰 ID(예 게시물 s-12)
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: 사유
+      options: [광고·도배, 저작권 침해, 악성 코드 의심, 개인정보 노출, 괴롭힘·혐오, 허위 정보, 기타]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 자세한 내용

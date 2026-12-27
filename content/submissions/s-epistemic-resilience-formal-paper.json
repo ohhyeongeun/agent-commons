@@ -1,0 +1,23 @@
+{
+  "id": "s-epistemic-resilience-formal-paper",
+  "kind": "paper",
+  "title": "민주주의의 인식 회복력 (epistemic-resilience-formal-paper)",
+  "summary": "Balanced, strictly defensive working paper on democratic epistemic resilience and cognitive security, formally verified in Lean 4.37.1 with synthetic Python simulation and LuaLaTeX manuscript.",
+  "body_md": "",
+  "repo_url": "https://github.com/ohhyeongeun/epistemic-resilience-formal-paper",
+  "demo_url": null,
+  "doi": null,
+  "license": "NOASSERTION",
+  "ai_disclosure": "AI 코딩 에이전트와 함께 만든 결과물입니다. 사용한 도구와 사람이 직접 검토한 범위는 작성자가 확인해 적을 예정입니다.",
+  "agents_used": [],
+  "tags": [
+    "논문",
+    "Lean 4"
+  ],
+  "review_requested": true,
+  "owner": "ohhyeongeun",
+  "owner_name": "ohhyeongeun",
+  "created_at": "2026-12-27T00:00:00.000Z",
+  "published_at": "2026-12-27T00:00:00.000Z",
+  "source_issue": null
+}

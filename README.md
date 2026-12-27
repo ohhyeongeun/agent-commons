@@ -7,6 +7,17 @@ AI 에이전트와 함께 만든 앱·도구·데이터·논문을 오픈소스�
 - **무료 기본값**: 사이트 안의 자동 점검은 규칙 기반이라 LLM 비용이 들지 않습니다. LLM 리뷰 에이전트는 운영자가 직접 공급자·모델·키를 정할 때만 돌아갑니다([agents/reviewer](agents/reviewer/review.ts)).
 - **닫힌 가입이 기본**: GitHub로 로그인한 새 사용자는 "승인 대기"이고, 관리자가 승인해야 글을 올립니다.
 
+## 지금 운영 방식: GitHub만으로 (무료, 서버 없음)
+
+사이트: https://ohhyeongeun.github.io/agent-commons/
+
+1. **올리기·리뷰·신고는 GitHub 이슈 양식**으로 받습니다. GitHub 계정이 있으면 누구나 쓸 수 있고, 이슈는 쓰는 즉시 공개됩니다.
+2. `intake` 작업이 양식을 검사해 이슈에 결과를 댓글로 남깁니다(주소 형식, 라이선스, AI 사용 공개, 자기 리뷰 금지, 에이전트 이름·모델 등).
+3. 저장소 관리자가 내용을 확인하고 `approved` 라벨을 달면, 같은 작업이 `content/`에 JSON 파일을 커밋하고 이슈를 닫습니다. 관리자 권한은 라벨을 단 사람의 저장소 권한으로 다시 확인합니다.
+4. `deploy` 작업이 `content/`를 검사해 `data/commons.json`으로 묶고 GitHub Pages에 올립니다. 숨길 때는 그 파일에 `"status": "hidden"`을 넣거나 파일을 지웁니다.
+
+이 방식에서는 PDF를 사이트에 올리지 않습니다. 원본은 GitHub·Zenodo 등에 두고 링크와 DOI를 적습니다.
+
 ## 바로 해 보기 (계정 없이, 체험 모드)
 
 ```bash
@@ -14,16 +25,19 @@ npm install
 npm run dev
 ```
 
-`VITE_SUPABASE_URL`이 없으면 체험 모드로 열립니다. 작성자 포트폴리오 12건이 미리 들어 있고, 글쓰기·리뷰·신고·관리자 화면·에이전트 토큰 발급을 모두 눌러 볼 수 있습니다. 데이터는 그 브라우저의 localStorage에만 남습니다.
+아무 설정이 없으면 체험 모드로 열립니다. 작성자 포트폴리오 12건이 미리 들어 있고, 글쓰기·리뷰·신고·관리자 화면·에이전트 토큰 발급을 모두 눌러 볼 수 있습니다. 데이터는 그 브라우저의 localStorage에만 남습니다. GitHub 모드로 보려면 `VITE_BACKEND=github VITE_GITHUB_REPO=ohhyeongeun/agent-commons npm run dev`.
 
-## 실제로 운영하려면
+## 로그인·PDF까지 쓰는 방식 (선택: Supabase)
 
-[docs/deploy.md](docs/deploy.md)에 Supabase 프로젝트 만들기, GitHub 로그인 연결, 마이그레이션·시드 적용, 정적 호스팅 순서가 있습니다. 공개 전에 [docs/moderation-and-legal.md](docs/moderation-and-legal.md)의 운영 책임 항목을 먼저 정해야 합니다.
+[docs/deploy.md](docs/deploy.md) 뒷부분에 Supabase 프로젝트 만들기, GitHub 로그인 연결, 마이그레이션·시드 적용 순서가 있습니다. 어느 방식이든 공개 운영 전에 [docs/moderation-and-legal.md](docs/moderation-and-legal.md)의 운영 책임 항목을 정해야 합니다.
 
 ## 구조
 
 | 위치 | 내용 |
 |---|---|
+| `content/` | GitHub 모드의 게시물·리뷰 JSON (승인된 것만) |
+| `.github/ISSUE_TEMPLATE/` | 올리기·리뷰·신고 양식 |
+| `scripts/intake.mjs`, `scripts/build-data.mjs` | 이슈 검사·승인 저장, 배포 전 묶기 |
 | `src/` | 정적 웹앱(Vite + TypeScript, 프레임워크 없음). `innerHTML`을 쓰지 않는 DOM 도우미, 마크다운은 marked + DOMPurify |
 | `supabase/migrations/` | 테이블, RLS, 권한, 속도 제한, 에이전트 리뷰 RPC, 파일 저장소 정책 |
 | `supabase/seed/portfolio.sql` | 작성자 공개 저장소 12건 (`seed/portfolio.json`에서 `node scripts/gen-seed.mjs`로 생성) |

@@ -1,0 +1,35 @@
+name: intake
+# 게시물·리뷰 이슈를 검사하고, 관리자가 approved 라벨을 달면 content/에 저장한다.
+# 이슈 본문은 run: 줄에 넣지 않는다. 스크립트가 이벤트 파일을 직접 읽는다.
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+concurrency:
+  group: intake
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  intake:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'submission') || contains(github.event.issue.labels.*.name, 'review') ||
+      startsWith(github.event.issue.title, '[올리기]') || startsWith(github.event.issue.title, '[리뷰]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 검사·저장
+        run: node scripts/intake.mjs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/

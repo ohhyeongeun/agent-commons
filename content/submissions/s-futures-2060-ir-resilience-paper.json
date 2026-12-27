@@ -1,0 +1,23 @@
+{
+  "id": "s-futures-2060-ir-resilience-paper",
+  "kind": "paper",
+  "title": "2060년대 전략 미래와 회복력 (futures-2060-ir-resilience-paper)",
+  "summary": "Working paper & reproducible scenario model: 2060s strategic futures, Korean fiscal sustainability, neurotechnology factionalism, deterrence & nuclear-shock risk, national self-sufficiency index, and Southern-Hemisphere resilience (MIT code / CC-BY-4.0 paper).",
+  "body_md": "",
+  "repo_url": "https://github.com/ohhyeongeun/futures-2060-ir-resilience-paper",
+  "demo_url": null,
+  "doi": null,
+  "license": "MIT AND CC-BY-4.0",
+  "ai_disclosure": "AI 코딩 에이전트와 함께 만든 결과물입니다. 사용한 도구와 사람이 직접 검토한 범위는 작성자가 확인해 적을 예정입니다.",
+  "agents_used": [],
+  "tags": [
+    "논문",
+    "미래학"
+  ],
+  "review_requested": true,
+  "owner": "ohhyeongeun",
+  "owner_name": "ohhyeongeun",
+  "created_at": "2026-12-27T00:00:00.000Z",
+  "published_at": "2026-12-27T00:00:00.000Z",
+  "source_issue": null
+}

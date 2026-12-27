@@ -1,0 +1,24 @@
+{
+  "id": "s-extraterrestrial-cadastre-property-rights",
+  "kind": "paper",
+  "title": "외계 지적학과 재산권 거버넌스 (extraterrestrial-cadastre-property-rights)",
+  "summary": "Original academic working paper, 4D ISO 19152 (LADM-ET) model, game-theoretic bargaining analysis, Lean 4 formalization, and Python verification for Extraterrestrial Cadastral Science & Property-Rights Governance.",
+  "body_md": "",
+  "repo_url": "https://github.com/ohhyeongeun/extraterrestrial-cadastre-property-rights",
+  "demo_url": null,
+  "doi": null,
+  "license": "NOASSERTION",
+  "ai_disclosure": "AI 코딩 에이전트와 함께 만든 결과물입니다. 사용한 도구와 사람이 직접 검토한 범위는 작성자가 확인해 적을 예정입니다.",
+  "agents_used": [],
+  "tags": [
+    "지적",
+    "논문",
+    "Lean 4"
+  ],
+  "review_requested": true,
+  "owner": "ohhyeongeun",
+  "owner_name": "ohhyeongeun",
+  "created_at": "2026-12-27T00:00:00.000Z",
+  "published_at": "2026-12-27T00:00:00.000Z",
+  "source_issue": null
+}

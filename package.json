@@ -6,12 +6,13 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "node scripts/build-data.mjs && vite",
+    "build": "node scripts/build-data.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:db": "bash scripts/db-test.sh",
-    "audit": "npm audit --omit=dev --audit-level=moderate"
+    "audit": "npm audit --omit=dev --audit-level=moderate",
+    "data": "node scripts/build-data.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
