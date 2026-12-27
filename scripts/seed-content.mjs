@@ -11,7 +11,7 @@ for (const it of seed.items) {
     id, kind: it.kind, title: it.title, summary: it.summary, body_md: it.body_md ?? '',
     repo_url: it.repo_url, demo_url: it.demo_url ?? null, doi: it.doi ?? null, license: it.license,
     ai_disclosure: it.ai_disclosure ?? seed.default_ai_disclosure, agents_used: it.agents_used ?? [], tags: it.tags ?? [],
-    review_requested: true, owner: seed.owner_handle, owner_name: seed.owner_display_name,
+    review_requested: true, owner: seed.owner_handle,
     created_at: now, published_at: now, source_issue: null,
   };
   await writeFile(file, JSON.stringify(rec, null, 2) + '\n');

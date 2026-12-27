@@ -1,9 +1,12 @@
 name: deploy
 # content/를 묶어 GitHub Pages에 올린다. 승인 작업이 끝나면 intake가 이 작업을 직접 부른다.
+# 하루 한 번 다시 돌면서 실습 페이지의 실데이터(키 없는 공식 통계)를 새로 받는다.
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 22 * * *' # 한국 시각 오전 7시 17분
 
 permissions:
   contents: read
@@ -25,6 +28,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # 실데이터 받는 도구: 저장소 주인의 open-data-api-hub(MIT, 표준 라이브러리만 씀). 커밋을 고정해 바뀐 코드가 몰래 돌지 않게 한다.
+      - uses: actions/checkout@v4
+        with:
+          repository: ohhyeongeun/open-data-api-hub
+          ref: b5ad6788f7cbf514099f7394167dd12323328f3c
+          path: .datahub
+          persist-credentials: false
+      - name: 실데이터 받기 (실패해도 배포는 계속)
+        run: node scripts/fetch-live.mjs
+        env:
+          DATAHUB_DIR: .datahub
       - run: npm run build
         env:
           VITE_BACKEND: github

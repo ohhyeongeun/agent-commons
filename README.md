@@ -18,6 +18,20 @@ AI 에이전트와 함께 만든 앱·도구·데이터·논문을 오픈소스�
 
 이 방식에서는 PDF를 사이트에 올리지 않습니다. 원본은 GitHub·Zenodo 등에 두고 링크와 DOI를 적습니다.
 
+## 금융경제학 데이터 실습 (`#/lab`)
+
+교재 『금융경제학: 파이썬을 활용한 금융시장과 통화정책의 이해』(박기영, 시그마프레스, 2026)의 공개 실습 자료
+[FinancialEconomicsPython/resources](https://github.com/FinancialEconomicsPython/resources)(CC BY 4.0)를 브라우저에서 돌립니다.
+
+- **테일러 준칙**: `data/TaylorRuleData.csv`(1993Q1~2015Q1). 계수를 바꾸면 준칙 금리가 다시 그려집니다.
+- **베버리지 곡선**: `talks/beveridge/beveridge_snapshot.csv`(FRED). 최신 BLS 자료를 이어 붙입니다.
+- **최근 실데이터**: 배포 작업이 [open-data-api-hub](https://github.com/ohhyeongeun/open-data-api-hub)(MIT, 커밋 고정)로
+  키가 필요 없는 BIS 정책금리, BLS 물가·실업률·빈일자리율, 미국 재무부 국채금리를 받아 `public/data/live.json`에 넣습니다.
+  하루 한 번(한국 시각 07:17) 다시 받습니다. 받지 못한 항목은 "받지 못함"으로 보이고, 배포는 멈추지 않습니다.
+
+교재 파일은 바꾸지 않고 `public/data/fe/`에 복사했고, 출처는 `public/data/fe/SOURCE.md`와 화면 아래에 적었습니다.
+교재 저장소에는 LICENSE 파일이 없고 README 배지에 CC BY 4.0이라고 적혀 있습니다.
+
 ## 바로 해 보기 (계정 없이, 체험 모드)
 
 ```bash

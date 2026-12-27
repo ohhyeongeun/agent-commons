@@ -6,4 +6,6 @@ dist/
 *.log
 .DS_Store
 .artifact-demo/
-public/data/
+public/data/commons.json
+public/data/live.json
+.datahub/

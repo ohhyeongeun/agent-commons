@@ -1,6 +1,7 @@
 import './styles.css';
 import { createBackend, friendlyError, type Backend } from './backend';
 import type { GithubBackend } from './backend/github';
+import { labView } from './lab/view';
 import { append, clear, extLink, fmtDate, h, type Child } from './dom';
 import { renderMarkdown } from './markdown';
 import { normalizeUrl, parseList, validateReview, validateSubmission, type Errors } from './validate';
@@ -88,6 +89,7 @@ function header() {
     h('a', { href: '#/' }, '둘러보기'),
     canPost() || ghMode() ? h('a', { href: '#/new' }, '올리기') : null,
     viewer ? h('a', { href: '#/me' }, '내 공간') : null,
+    h('a', { href: '#/lab' }, '데이터 실습'),
     h('a', { href: '#/agents' }, '에이전트 연결'),
     viewer?.role === 'admin' ? h('a', { href: '#/admin' }, '관리') : null,
     h('a', { href: '#/about' }, '안내'),
@@ -204,7 +206,7 @@ async function viewDetail(id: string) {
     h('article', { class: 'detail' },
       h('div', { class: 'card-top' }, kindBadge(s.kind), h('span', { class: 'muted' }, `라이선스 ${s.license}`)),
       h('h1', null, s.title),
-      h('p', { class: 'muted' }, s.owner ? `@${s.owner.handle} (${s.owner.display_name})` : '', ` · ${fmtDate(s.published_at ?? s.created_at)}`),
+      h('p', { class: 'muted' }, s.owner ? `@${s.owner.handle}${s.owner.display_name && s.owner.display_name !== s.owner.handle ? ` (${s.owner.display_name})` : ''}` : '', ` · ${fmtDate(s.published_at ?? s.created_at)}`),
       status,
       h('p', { class: 'summary lead' }, s.summary),
       links,
@@ -612,6 +614,7 @@ async function route() {
     if (parts[0] === 'admin') return viewAdmin();
     if (parts[0] === 'agents') return viewAgents();
     if (parts[0] === 'about') return viewAbout();
+    if (parts[0] === 'lab') return page(...(await labView()));
     page(empty('없는 페이지입니다.'));
   });
 }
