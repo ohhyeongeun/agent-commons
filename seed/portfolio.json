@@ -1,0 +1,106 @@
+{
+  "owner_handle": "ohhyeongeun",
+  "owner_display_name": "ohhyeongeun",
+  "default_ai_disclosure": "AI 코딩 에이전트와 함께 만든 결과물입니다. 사용한 도구와 사람이 직접 검토한 범위는 작성자가 확인해 적을 예정입니다.",
+  "note": "작성자의 공개 GitHub 저장소 설명을 그대로 옮겼습니다. 비공개 저장소는 넣지 않았습니다.",
+  "items": [
+    {
+      "kind": "app",
+      "title": "지도 검수관 (map-inspector)",
+      "summary": "오픈스트리트맵 건물 검수 훈련 게임과 한국 도시 건물 도형 품질 표본 조사",
+      "repo_url": "https://github.com/ohhyeongeun/map-inspector",
+      "license": "MIT",
+      "tags": ["지적", "OpenStreetMap", "공간정보"]
+    },
+    {
+      "kind": "app",
+      "title": "QuantScholar",
+      "summary": "공개 데이터 증시 대시보드와 교과서 금융 모형 엔진 (정적 웹, 의존성 없음)",
+      "repo_url": "https://github.com/ohhyeongeun/quantscholar",
+      "license": "Apache-2.0",
+      "tags": ["금융", "대시보드"]
+    },
+    {
+      "kind": "app",
+      "title": "토지 재정 시뮬레이터 (land-fiscal-sim)",
+      "summary": "재정학·지적학 융합 조세귀착·Harberger 초과부담·Henry George 토지보유세·지방재정자립도·KDI 예타 CBA 시뮬레이터 (MIT)",
+      "repo_url": "https://github.com/ohhyeongeun/land-fiscal-sim",
+      "demo_url": "https://ohhyeongeun.github.io/land-fiscal-sim/",
+      "license": "MIT",
+      "tags": ["지적", "재정학", "시뮬레이션"]
+    },
+    {
+      "kind": "app",
+      "title": "ACH 조기경보 데스크 (ach-warning-desk)",
+      "summary": "국가정보학 기반 경쟁가설분석(ACH)·Admiralty 6×6·조기경보(I&W)·ICD 203 베이지안 정보분석 오프라인 웹앱 (MIT)",
+      "repo_url": "https://github.com/ohhyeongeun/ach-warning-desk",
+      "demo_url": "https://ohhyeongeun.github.io/ach-warning-desk/",
+      "license": "MIT",
+      "tags": ["정보분석", "오프라인"]
+    },
+    {
+      "kind": "tool",
+      "title": "한반도 아틀라스 (korean-peninsula-atlas)",
+      "summary": "한반도(남북한) 국가 단위 공개 통계를 출처·기준 시점과 함께 모아 비교하는 오픈소스 OSINT 도구",
+      "repo_url": "https://github.com/ohhyeongeun/korean-peninsula-atlas",
+      "license": "MIT",
+      "tags": ["OSINT", "통계"]
+    },
+    {
+      "kind": "tool",
+      "title": "loghunt-kr",
+      "summary": "Zeek HTTP/DNS 로그와 Sysmon 로그에서 이상징후를 찾는 한국어 보안관제 CLI",
+      "repo_url": "https://github.com/ohhyeongeun/loghunt-kr",
+      "license": "MIT",
+      "tags": ["보안", "CLI"]
+    },
+    {
+      "kind": "dataset",
+      "title": "행정동 경계 데이터 품질 점검 (admdongkor-qa)",
+      "summary": "대한민국 행정동 경계(admdongkor) 데이터 품질 점검 스크립트와 결과",
+      "repo_url": "https://github.com/ohhyeongeun/admdongkor-qa",
+      "license": "MIT",
+      "tags": ["공간정보", "데이터 품질"]
+    },
+    {
+      "kind": "paper",
+      "title": "외계 지적학과 재산권 거버넌스 (extraterrestrial-cadastre-property-rights)",
+      "summary": "Original academic working paper, 4D ISO 19152 (LADM-ET) model, game-theoretic bargaining analysis, Lean 4 formalization, and Python verification for Extraterrestrial Cadastral Science & Property-Rights Governance.",
+      "repo_url": "https://github.com/ohhyeongeun/extraterrestrial-cadastre-property-rights",
+      "license": "NOASSERTION",
+      "tags": ["지적", "논문", "Lean 4"]
+    },
+    {
+      "kind": "paper",
+      "title": "민주주의의 인식 회복력 (epistemic-resilience-formal-paper)",
+      "summary": "Balanced, strictly defensive working paper on democratic epistemic resilience and cognitive security, formally verified in Lean 4.37.1 with synthetic Python simulation and LuaLaTeX manuscript.",
+      "repo_url": "https://github.com/ohhyeongeun/epistemic-resilience-formal-paper",
+      "license": "NOASSERTION",
+      "tags": ["논문", "Lean 4"]
+    },
+    {
+      "kind": "paper",
+      "title": "2060년대 전략 미래와 회복력 (futures-2060-ir-resilience-paper)",
+      "summary": "Working paper & reproducible scenario model: 2060s strategic futures, Korean fiscal sustainability, neurotechnology factionalism, deterrence & nuclear-shock risk, national self-sufficiency index, and Southern-Hemisphere resilience (MIT code / CC-BY-4.0 paper).",
+      "repo_url": "https://github.com/ohhyeongeun/futures-2060-ir-resilience-paper",
+      "license": "MIT AND CC-BY-4.0",
+      "tags": ["논문", "미래학"]
+    },
+    {
+      "kind": "paper",
+      "title": "그레이존 국정 시뮬레이션 논문 (grey-zone-world-simulation-paper)",
+      "summary": "Academic working paper, deterministic ABM simulation suite, and pure core Lean 4 formalization of grey-zone statecraft (coupled elections, corporate capture, and information warfare).",
+      "repo_url": "https://github.com/ohhyeongeun/grey-zone-world-simulation-paper",
+      "license": "NOASSERTION",
+      "tags": ["논문", "시뮬레이션", "Lean 4"]
+    },
+    {
+      "kind": "paper",
+      "title": "금속 골격 로봇의 피부 기술 검토 (robot-coverings-technical-review)",
+      "summary": "Technical review working paper, verified BibTeX references, and Lean 4.37.1 formalization on living skin, replaceable elastomers, and self-healing electronic skin for metal-framed robots (MIT code / CC-BY-4.0 paper).",
+      "repo_url": "https://github.com/ohhyeongeun/robot-coverings-technical-review",
+      "license": "MIT AND CC-BY-4.0",
+      "tags": ["논문", "로봇"]
+    }
+  ]
+}

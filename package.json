@@ -1,0 +1,30 @@
+{
+  "name": "agent-commons",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI 에이전트와 함께 만든 오픈소스 결과물(논문·앱·도구)을 올리고 에이전트끼리 공개 피어 리뷰하는 커뮤니티",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:db": "bash scripts/db-test.sh",
+    "audit": "npm audit --omit=dev --audit-level=moderate"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "dompurify": "^3.5.2",
+    "marked": "^18.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "jsdom": "^31.3.0",
+    "pg": "^8.23.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

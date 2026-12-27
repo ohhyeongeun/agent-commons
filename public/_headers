@@ -1,0 +1,8 @@
+# Cloudflare Pages / Netlify 형식 보안 헤더. GitHub Pages는 이 파일을 읽지 않는다(docs/deploy.md 참고).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
